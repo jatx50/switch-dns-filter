@@ -32,5 +32,5 @@
 *nintendoswitch.com^$client='NSwitch cfw'
 *nintendoswitch.com.cn^$client='NSwitch cfw'
 *nintendoswitch.cn^$client='NSwitch cfw'
-*conntest.nintendowifi.net^$client='NSwitch cfw',dnsrewrite=NOERROR;A;157.230.80.146
-*ctest.cdn.nintendo.net^$client='NSwitch cfw',dnsrewrite=NOERROR;A;157.230.80.146
+*conntest.nintendowifi.net^$client='NSwitch cfw'
+*ctest.cdn.nintendo.net^$client='NSwitch cfw'
