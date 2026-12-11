@@ -1,5 +1,6 @@
-# Convert an Atmosphere hosts file to AdGuard Home rules
-# for the persistent client 'NSwitch cfw'.
+# Convert a hosts file to AdGuard Home rules for the persistent
+# client 'NSwitch cfw'. Every host becomes a block rule. Redirects
+# to other servers are not copied.
 # On a line that fails a check, stop with exit status 1.
 function fail(msg) {
   print "convert.awk: line " NR ": " msg > "/dev/stderr"
@@ -20,9 +21,6 @@ function fail(msg) {
     if (h !~ /^\*?[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]+$/)
       fail("bad host: " h)
     if (h !~ /nintendo/) fail("host without nintendo: " h)
-    if (ip == "127.0.0.1" || ip == "0.0.0.0")
-      print h "^$client='NSwitch cfw'"
-    else
-      print h "^$client='NSwitch cfw',dnsrewrite=NOERROR;A;" ip
+    print h "^$client='NSwitch cfw'"
   }
 }
